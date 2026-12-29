@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can my card run it?</title>
+<meta name="description" content="Pick your graphics card or Mac. See which AI models fit at home, and how fast they type. Free.">
+<!-- What people see when the link is shared. The picture needs the full address: change it if the site moves. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can my card run it?">
+<meta property="og:description" content="Pick your graphics card or Mac. See which AI models fit at home, and how fast they type. Free.">
+<meta property="og:url" content="https://sarthak-ladhani.github.io/tokenbytokenai/">
+<meta property="og:image" content="https://sarthak-ladhani.github.io/tokenbytokenai/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1320">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1320'/%3E%3Crect x='7' y='7' width='18' height='5' rx='2' fill='%23ff6b4a'/%3E%3Crect x='7' y='14' width='13' height='5' rx='2' fill='%23ffd166'/%3E%3Crect x='7' y='21' width='8' height='5' rx='2' fill='%233ddc97'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A free calculator for running AI models at home. Pick a graphics card or a Mac and an open model, and see whether it fits in memory and how many tokens a second it types, with a live typing demo. Dark navy page with coral and mint. Also known as a VRAM calculator, LLM speed calculator or GPU checker, from the Instagram account @tokenbytokenai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e1320;--deep:#0a0e18;--panel:#18203a;--line:#2c375a;--ink:#f6f1e7;--soft:#b4bbcd;--coral:#ff6b4a;--mint:#3ddc97;--sun:#ffd166}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,68px)}
+h2{font-size:clamp(27px,4.4vw,38px);margin-bottom:14px}
+p{margin:10px 0;max-width:66ch}
+.soft{color:var(--soft)}
+a{color:var(--mint)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+label{display:block;font-weight:600;margin-bottom:16px}
+select,input,button{font:inherit;width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;margin-top:6px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{background:var(--coral);border-color:var(--coral);color:#1a0b06;font-weight:700;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--deep);border:3px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,28px)}
+.verdict{font-size:clamp(32px,6vw,54px)}
+.yes{color:var(--mint)}.no{color:var(--coral)}.meh{color:var(--sun)}
+.mem{position:relative;height:74px;border-radius:14px;background:var(--panel);border:3px solid var(--ink);margin:20px 0 10px;display:flex;overflow:visible}
+.mem i{display:block;height:100%}
+.mem .m{background:var(--coral);border-radius:9px 0 0 9px}.mem .n{background:var(--sun)}
+.mem.over .m,.mem.over .n{background-image:repeating-linear-gradient(-45deg,#0003 0 10px,#0000 10px 20px)}
+.mem u{position:absolute;top:-10px;bottom:-10px;width:5px;background:var(--ink);border-radius:3px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--soft)}
+.keys b{color:var(--ink)}.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;background:var(--c)}
+.chat{background:var(--ink);color:#0a0e18;border-radius:20px 20px 20px 5px;padding:16px 18px;margin-top:22px;min-height:134px;font-size:17px}
+.chat::after{content:"";display:inline-block;width:9px;height:18px;background:var(--coral);vertical-align:-3px;margin-left:3px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 8.6em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row .bar{height:22px;background:var(--panel);border-radius:7px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--mint)}
+.row .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.row.off .v{color:var(--coral);font-weight:400}
+.row.now{background:#ffd1661c;margin-inline:-10px;padding-inline:10px;border-radius:9px}
+.follow{background:var(--coral);color:#1a0b06}
+.follow a{color:#1a0b06;font-weight:700}
+.follow .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.btn{background:var(--deep);color:var(--ink)!important;text-decoration:none;border-radius:99px;padding:14px 26px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+li{margin:6px 0}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr);gap:8px}label{margin-bottom:12px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2;height:14px}}
+@media(prefers-reduced-motion:reduce){.chat::after{display:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <h1>Can my card run it?</h1>
+  <p class="soft">Pick your graphics card or Mac. See which AI models fit at home, and how fast they type.</p>
+  <div class="tool">
+    <form id="f">
+      <label>My card or Mac<select id="gpu"></select></label>
+      <label id="ramL" hidden>Memory in my Mac<select id="ram"><option>8</option><option>16</option><option>24</option><option>32</option><option>36</option><option>48</option><option>64</option><option>96</option><option>128</option><option>192</option><option>256</option><option>512</option></select></label>
+      <label>AI model<select id="model"></select></label>
+      <label id="sizeL" hidden>Its size, in billions of parameters<input id="size" type="number" inputmode="decimal" min="0.5" max="2000" step="0.5" value="12"></label>
+      <div class="two">
+        <label>Quality<select id="bits"></select></label>
+        <label>Chat length<select id="ctx"><option value="2048">1,500 words</option><option value="4096" selected>3,000 words</option><option value="16384">12,000 words</option><option value="32768">25,000 words</option><option value="131072">100,000 words</option></select></label>
+      </div>
+    </form>
+    <div class="card" aria-live="polite">
+      <div class="big verdict" id="v"></div>
+      <p id="why" style="margin-bottom:0"></p>
+      <div class="mem" id="mem"></div>
+      <div class="keys" id="keys"></div>
+      <div class="chat" id="chat" aria-hidden="true"></div>
+      <p class="soft" id="feel" style="font-size:15px"></p>
+      <button type="button" id="copy">Copy my result to share it</button>
+      <p class="soft" id="said" role="status" style="font-size:15px;margin-bottom:0"></p>
+    </div>
+  </div>
+</div></div>
+
+<div class="band" style="background:var(--deep)"><div class="in">
+  <h2 id="listT">What else runs on it</h2>
+  <div id="list"></div>
+  <p class="soft" style="font-size:15px">Bars show tokens a second. One token is about three quarters of a word.</p>
+</div></div>
+
+<div class="band follow"><div class="in">
+  <div><div class="big" style="font-size:clamp(30px,5vw,46px)">One AI idea a day</div><p style="margin-bottom:0">Tell me your card in a comment. It could be the next reel.</p></div>
+  <a class="btn" href="https://www.instagram.com/tokenbytokenai/">Follow @tokenbytokenai</a>
+</div></div>
+
+<div class="band"><div class="in">
+  <h2>How it works it out</h2>
+  <p>To write one token, the card reads the whole model from its memory, and the notes it keeps on your chat. So speed is mostly the card's memory speed divided by the size of the two, plus a few thousandths of a second of fixed work per token.</p>
+  <p id="acc"></p>
+  <details><summary>The sum, if you want to check it</summary>
+    <p>Time for one token = the model's gigabytes at 90 to 97% of the memory speed + the gigabytes of notes on your chat, counted 1.2 to 1.4 times + 1.6 to 1.9 milliseconds for every 32 layers. The exact numbers differ between the RTX 30, 40 and 50 cards. Mixture-of-experts models read only a part of themselves for each token: 29% of gpt-oss 20B, 22% of Gemma 4 26B, 12% of Qwen3-Coder 30B, 16% of Qwen4 35B. Older cards, AMD, Intel and Macs get more fixed time.</p>
+    <p>"Fits" means the model, the notes on your chat and 0.8 GB of working space go into the card's memory. A 16 GB card has room for about 16.6 GB, because files are counted in slightly smaller gigabytes, less what the screen takes. On a Mac, about 70% of the memory can be used.</p>
+    <p>Look for the name of the file, like Q4_K_M, when you download a model. Of 37 real files, 35 are within 5% of the size counted here, the others within 10%.</p></details>
+  <details><summary>Where it can be off</summary>
+    <ul><li>Very long chats vary most. With 100,000 words, 14 of 19 tests came within 10%. The others were up to 30% off.</li><li>The software matters. With gpt-oss 20B, one test of the RTX 4090 got 191 tokens a second and another one 280. This follows the slower ones.</li><li>AMD cards, Macs and cards before the RTX 30 are rougher: 25 of 29 tests came within 20%. For Intel cards there were no tests to check against.</li><li>It covers one person chatting. A server for many people works differently.</li><li>A model that doesn't fit can still run partly on the processor, much more slowly.</li></ul></details>
+  <details><summary>Sources</summary>
+    <ul id="src"></ul></details>
+  <p class="soft" style="font-size:15px">Free to use and share. Updated 29 December 2026. Not affiliated with any of the companies named here.</p>
+</div></div>
+
+<script id="core">
+// memory in GB, memory speed in GB/s; a third number is the card's own fixed time per token, in ms for 32 layers
+const GPUS={
+"NVIDIA RTX 50":[["RTX 5090",32,1792],["RTX 5080",16,960],["RTX 5070 Ti",16,896],["RTX 5070",12,672],["RTX 5060 Ti 16 GB",16,448],["RTX 5060 Ti 8 GB",8,448],["RTX 5060",8,448],["RTX 5050",8,320]],
+"NVIDIA RTX 40":[["RTX 4090",24,1008],["RTX 4080 Super",16,736],["RTX 4080",16,716.8],["RTX 4070 Ti Super",16,672],["RTX 4070 Ti",12,504],["RTX 4070 Super",12,504],["RTX 4070",12,504],["RTX 4060 Ti 16 GB",16,288],["RTX 4060 Ti 8 GB",8,288],["RTX 4060",8,272]],
+"NVIDIA RTX 30":[["RTX 3090 Ti",24,1008],["RTX 3090",24,936],["RTX 3080 Ti",12,912],["RTX 3080 12 GB",12,912],["RTX 3080 10 GB",10,760],["RTX 3070 Ti",8,608],["RTX 3070",8,448],["RTX 3060 Ti",8,448],["RTX 3060 12 GB",12,360],["RTX 3050 8 GB",8,224]],
+"Older NVIDIA":[["RTX 2080 Ti",11,616],["RTX 2080 Super",8,496],["RTX 2080",8,448],["RTX 2070",8,448],["RTX 2060",6,336],["GTX 1660 Super",6,336,9.5],["GTX 1080 Ti",11,484,9.5]],
+"AMD Radeon":[["RX 9070 XT",16,640],["RX 9070",16,640],["RX 9060 XT 16 GB",16,320],["RX 7900 XTX",24,960,4.5],["RX 7900 XT",20,800,4.5],["RX 7800 XT",16,624,4.5],["RX 7700 XT",12,432,4.5],["RX 7600 XT",16,288,4.5],["RX 7600",8,288,4.5],["RX 6800 XT",16,512,4.5],["RX 6700 XT",12,384,4.5]],
+"Intel Arc":[["Arc B580",12,456],["Arc A770 16 GB",16,560]],
+"Apple Mac":[["M5",0,153,5],["M5 Pro",0,307,4.5],["M5 Max",0,614,4],["M5 Ultra",0,1200,4],["M4",0,120,6],["M4 Pro",0,273,5],["M4 Max",0,546,4.5],["M3 Ultra",0,819,5],["M3 Max",0,400,5],["M3",0,100,8],["M2 Ultra",0,800,6.5],["M2 Max",0,400,9],["M2",0,100,14],["M1 Ultra",0,800,8],["M1 Max",0,400,11],["M1 Pro",0,200,14],["M1",0,68,22]]};
+// for each family: how much of the memory speed arrives, what reading 1 GB of chat notes costs against 1 GB of model, and the fixed time
+const FAMILY={"NVIDIA RTX 50":[.96,1.2,1.8],"NVIDIA RTX 40":[.97,1.2,1.6],"NVIDIA RTX 30":[.9,1.4,1.9],"Older NVIDIA":[.9,1.4,3],"AMD Radeon":[.9,1.4,2],"Intel Arc":[.9,1.4,4.2],"Apple Mac":[.9,1.4,6]};
+for(const k in GPUS)GPUS[k]=GPUS[k].map(([name,gb,bw,own])=>[name,gb,bw,...FAMILY[k].slice(0,2),own||FAMILY[k][2]]);
+// gb: file size at 4 bits; l: layers; kv: KB of chat notes per token; w: GB of notes that don't grow with the chat
+// x: how much of itself a mixture-of-experts model reads per token; q and h: its notes and its fixed time against a plain model (hm: on a Mac)
+// s and f: sizes and file names that differ from the usual; ssd: GB that stay on the drive; out: what to say when it doesn't fit
+const MODELS=[
+{n:"Qwen3 4B",gb:2.5,l:36,kv:147},
+{n:"Llama 3.1 8B",gb:4.92,l:32,kv:131},
+{n:"Qwen3 14B",gb:9.0,l:40,kv:164,q:1.2},
+{n:"gpt-oss 20B",gb:12.1,l:24,kv:24.6,x:.29,q:1.9,h:1.6,only4:1},
+{n:"Gemma 4 26B",gb:17.0,l:30,kv:20.5,w:.21,x:.22,h:2},
+{n:"Qwen3.8 27B",gb:17.1,l:64,kv:65.5,h:1.25},
+{n:"Qwen3-Coder 30B",gb:18.6,l:48,kv:98,x:.12,q:1.2},
+{n:"Muse Glimmer 1.5 30B",gb:15.7,l:52,kv:13.3,w:.08,s:{3.6429:13.1,5.7036:19.2,6.5633:26.3,8.5008:29.6},f:{3.6429:"IQ3_XXS",4.8944:"Q4_K"}},
+{n:"Gemma 4 31B",gb:18.3,l:60,kv:82,w:.84},
+{n:"Qwen4 35B",gb:23.7,l:40,kv:24,w:.07,x:.16,h:1.57,hm:.83,s:{3.6429:17.2,6.5633:29.2,8.5008:40.5},f:{3.6429:"IQ3_XXS"},ssd:11.5,out:"Qwen4 35B also runs with a part of it outside: one Mac mini with 24 GB still wrote 51 tokens a second."},
+{n:"Llama 3.1 70B",gb:42.5,l:80,kv:328}];
+// name, bits per number, and what to look for in the file name when you download the model
+const BITS=[["3-bit, smallest",3.6429,"Q3_K_S"],["4-bit, the usual",4.8944,"Q4_K_M"],["5-bit",5.7036,"Q5_K_M"],["6-bit",6.5633,"Q6_K"],["8-bit",8.5008,"Q8_0"],["16-bit, original",16.0005]];
+const other=p=>({n:`a ${p}B model`,gb:p*4.8944/8,l:Math.round(24+p*.75>80?80:24+p*.75),kv:p<10?135:p<40?165:320});
+const size=(m,b)=>m.only4?m.gb:(m.s||{})[b]||m.gb*b/4.8944;
+const named=(m,b)=>(m.f||{})[b]||BITS.find(x=>x[1]===b)[2];
+// files are counted in billions of bytes, cards in slightly bigger GB; the screen takes about 0.6. A Mac gives a model about 70%
+const room=(g,ram)=>g[1]?g[1]*1.0737-.6:ram*.7;
+function run(m,g,b,ctx,ram){
+  const file=size(m,b),notes=(m.w||0)+m.kv*ctx/1e6,need=file+notes+.8,have=room(g,ram);
+  const ms=(file*(m.x||1)/g[3]+notes*g[4]*(m.q||1))/g[2]*1000+g[5]*(!g[1]&&m.hm||m.h||1)*m.l/32;
+  return{file,notes,need,have,fits:need<=have,speed:1000/ms};
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),all=Object.values(GPUS).flat();
+const gb=x=>x<10?x.toFixed(1):Math.round(x);
+$('gpu').innerHTML=Object.entries(GPUS).map(([k,v])=>`<optgroup label="${k}">${v.map(g=>`<option>${g[0]}</option>`).join('')}</optgroup>`).join('');
+$('model').innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('')+'<option value="other">Another model</option>';
+$('bits').innerHTML=BITS.map(b=>`<option value="${b[1]}">${b[0]}</option>`).join('');
+$('gpu').value='RTX 4060';$('model').value='Llama 3.1 8B';$('bits').value='4.8944';$('ram').value='24';
+const keep=['gpu','ram','model','size','bits','ctx'];
+try{const s=JSON.parse(localStorage.getItem('card')||'{}');for(const k of keep)if(s[k]&&(k==='size'||[...$(k).options].some(o=>o.value===s[k])))$(k).value=s[k]}catch{}
+const tip="A model writes one token at a time. For each one, your card reads the whole model from its memory again. That's why memory speed decides how fast this text appears, not how many cores the card has. If it's slower than you read, try a smaller model or fewer bits before you buy a new card.";
+let speed=0,start=0,line='';
+function draw(){
+  const g=all.find(x=>x[0]===$('gpu').value),mac=!g[1],m=$('model').value==='other'?other(Math.min(2000,Math.max(.5,+$('size').value||12))):MODELS.find(x=>x.n===$('model').value);
+  const b=+$('bits').value,ctx=+$('ctx').value,ram=+$('ram').value,r=run(m,g,b,ctx,ram),cap=mac?gb(r.have):g[1],who=mac?`${g[0]} Mac with ${ram} GB`:g[0];
+  $('ramL').hidden=!mac;$('sizeL').hidden=$('model').value!=='other';$('bits').disabled=!!m.only4;
+  const s=Math.round(r.speed),tight=r.fits&&r.have-r.need<.7;
+  $('v').textContent=r.fits?`${s} tokens a second`:"It doesn't fit";
+  $('v').className='big verdict '+(!r.fits?'no':s<8?'meh':'yes');
+  const less=!r.fits&&!m.only4?BITS.filter(x=>x[1]<b&&run(m,g,x[1],ctx,ram).fits).pop():null;
+  const best=!r.fits&&!less?MODELS.filter(x=>run(x,g,4.8944,ctx,ram).fits).pop():null;
+  $('why').textContent=r.fits?`${m.n.replace(/^a /,'A ')} fits on ${mac?'an':'the'} ${who}${tight?', but only just. Close other apps first.':'.'}${m.ssd?` Another ${m.ssd} GB of it stay on your drive.`:''}`
+    :`${m.n.replace(/^a /,'A ')} needs ${gb(r.need)} GB here and there's room for ${cap}. `+(less?`At ${less[0].split(',')[0]} it would fit: the ${named(m,less[1])} file.`:best?`The biggest one in this list that fits is ${best.n}.`:'Try a shorter chat or a smaller model.')+(m.out?' '+m.out:'');
+  const full=Math.max(r.need,r.have),pc=x=>(x/full*100).toFixed(1)+'%';
+  $('mem').className='mem'+(r.fits?'':' over');
+  $('mem').innerHTML=`<i class="m" style="width:${pc(r.file)}"></i><i class="n" style="width:${pc(r.notes+.8)}"></i>${r.fits?'':`<u style="left:${pc(r.have)}"></u>`}`;
+  $('keys').innerHTML=`<span style="--c:var(--coral)">Model${m.only4||b>9?'':`, the ${named(m,b)} file`} <b>${gb(r.file)} GB</b></span><span style="--c:var(--sun)">Your chat and working space <b>${gb(r.notes+.8)} GB</b></span><span style="--c:${r.fits?'var(--panel)':'var(--ink)'}">${r.fits?`Free <b>${gb(Math.max(0,r.have-r.need))} GB</b>`:`Memory ends at <b>${cap} GB</b>`}</span>`;
+  const w=r.speed*.75;
+  $('feel').textContent=r.fits?(w>9?`That's about ${Math.round(w)} words a second, faster than anyone reads.`:w>4?`That's about ${Math.round(w)} words a second, around reading speed.`:`That's about ${w.toFixed(1)} words a second, slower than you read.`):'This is how it would type if it did fit.';
+  speed=r.speed;start=performance.now();
+  line=r.fits?`My ${who} runs ${m.n} at about ${s} tokens a second. What does yours run? @tokenbytokenai`:`My ${who} can't fit ${m.n}: it needs ${gb(r.need)} GB. What does yours run? @tokenbytokenai`;
+  const rows=MODELS.map(x=>({n:x.n,...run(x,g,4.8944,ctx,ram)})),top=Math.max(...rows.filter(x=>x.fits).map(x=>x.speed),1);
+  $('listT').textContent=`What else runs on ${mac?'an '+who:'the '+who}`;
+  $('list').innerHTML=rows.map(x=>`<div class="row${x.fits?'':' off'}${x.n===m.n?' now':''}"><span>${x.n}</span><span class="bar"><i style="width:${x.fits?Math.max(2,x.speed/top*100):0}%"></i></span><span class="v">${x.fits?Math.round(x.speed)+' a second':'needs '+gb(x.need)+' GB'}</span></div>`).join('');
+  try{localStorage.setItem('card',JSON.stringify(Object.fromEntries(keep.map(k=>[k,$(k).value]))))}catch{}
+}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function type(t){
+  const n=Math.floor((t-start)/1000*speed*4.3);
+  if(n>tip.length+speed*4.3*2.5)start=t;
+  const s=tip.slice(0,Math.max(0,n));if($('chat').textContent!==s)$('chat').textContent=s;
+  requestAnimationFrame(type);
+}
+$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',()=>navigator.clipboard.writeText(line).then(()=>$('said').textContent='Copied. Paste it in a comment or a story.',()=>$('said').textContent=line));
+$('acc').textContent="Set against 222 public speed tests on 19 NVIDIA cards, 194 came within 10% and 217 within 20%. With a chat of 3,000 words, 58 of 59 came within 10%.";
+$('src').innerHTML=[["Speed tests by card, Hardware Corner","https://www.hardware-corner.net/gpu-llm-benchmarks/"],["Speed tests, Qwen3.8 27B, llm-speed","https://llm-speed.com/m/qwen3-8-27b"],["Speed tests, Llama 3 on NVIDIA cards and Macs","https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference"],["Speed tests, Macs, AMD and older cards, Jeff Geerling","https://github.com/geerlingguy/ai-benchmarks"],["Speed test, GTX 1080 Ti","https://dev.to/sysoft/what-actually-runs-well-on-a-gtx-1080-ti-in-2026-measured-21p5"],["File sizes and layers of the models, Hugging Face","https://huggingface.co/unsloth"],["Model sizes and bits per number, llama.cpp","https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"],["Memory of NVIDIA and AMD cards","https://github.com/voidful/gpu-info-api"],["gpt-oss: total and active parameters","https://github.com/openai/gpt-oss"],["Memory speed of Apple's M5 chips","https://www.macrumors.com/2026/03/03/apple-debuts-m5-pro-and-m5-max-chips/"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+draw();if(still)$('chat').textContent=tip;else requestAnimationFrame(type);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
